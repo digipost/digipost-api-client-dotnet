@@ -25,7 +25,7 @@ resulting bearer token.
 
 ### Set up an OAuth2 client and certificate
 
-Register an OAuth2 client and certificate at https://nyva.digipost.no . There you can either generate
+Register an OAuth2 client and certificate at https://virksomhet.digipost.no . There you can either generate
 a certificate signed by the Digipost CA, or upload an enterprise certificate you already have from Buypass
 or Commfides. Install the certificate in your OS certificate store as described below, and note its
 thumbprint - this also makes the certificate's issuing chain available locally, which the mTLS handshake to
@@ -55,7 +55,7 @@ thumbprint reads from.
 1. Press _File_ and then _Import Items..._
 1. Choose the certificate and add it. If the certificate's issuing chain (intermediate and root) is
 bundled in the same file, this imports those too.
-1. If your system does not already trust the root of the certificate chain (for instance if you're using a Digipost-CA generated certificate from Nyva), find the root CA certificate in the list and double-click it to open the
+1. If your system does not already trust the root of the certificate chain (for instance if you're using a Digipost-CA generated certificate from Virksomhet), find the root CA certificate in the list and double-click it to open the
 certificate inspector. Expand the _Trust_ section, set _X.509 Basic Policy_ to _Always Trust_.
 
 ##### Trust the Certificate on Linux:
@@ -115,7 +115,7 @@ Versions prior to 15.0 authenticated by signing each request with an enterprise 
 That request-signing authentication has been removed. JWT/mTLS, described above, is now the only
 supported authentication method:
 
-* Register an OAuth2 client for your existing enterprise certificate at https://nyva.digipost.no -
+* Register an OAuth2 client for your existing enterprise certificate at https://virksomhet.digipost.no -
   the same certificate used for signing can be reused for the mTLS handshake.
 * Replace `new DigipostClient(clientConfig, thumbprint)` or `new DigipostClient(clientConfig, enterpriseCertificate)`
   with `new DigipostClient(clientConfig, jwtAuthConfig)`, constructing a `JwtAuthConfig` with your new OAuth2

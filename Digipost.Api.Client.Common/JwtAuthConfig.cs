@@ -13,7 +13,7 @@ namespace Digipost.Api.Client.Common
         /// <summary>
         ///     Configuration for JWT/mTLS authentication.
         /// </summary>
-        /// <param name="clientId">The OAuth2 client id registered for your enterprise certificate at https://nyva.digipost.no .</param>
+        /// <param name="clientId">The OAuth2 client id registered for your enterprise certificate at https://virksomhet.digipost.no .</param>
         /// <param name="thumbprint">
         ///     The thumbprint of the enterprise certificate to present over mTLS, as installed in the OS certificate store.
         /// </param>
@@ -26,7 +26,7 @@ namespace Digipost.Api.Client.Common
         ///     Configuration for JWT/mTLS authentication, loading the enterprise certificate directly rather than from the
         ///     OS certificate store - for instance with <c>X509CertificateLoader.LoadPkcs12FromFile(path, password)</c>.
         /// </summary>
-        /// <param name="clientId">The OAuth2 client id registered for your enterprise certificate at https://nyva.digipost.no .</param>
+        /// <param name="clientId">The OAuth2 client id registered for your enterprise certificate at https://virksomhet.digipost.no .</param>
         /// <param name="enterpriseCertificate">The enterprise certificate to present over mTLS when requesting an access token.</param>
         public JwtAuthConfig(string clientId, X509Certificate2 enterpriseCertificate)
         {
@@ -35,7 +35,7 @@ namespace Digipost.Api.Client.Common
         }
 
         /// <summary>
-        ///     The OAuth2 client id registered for your enterprise certificate at https://nyva.digipost.no .
+        ///     The OAuth2 client id registered for your enterprise certificate at https://virksomhet.digipost.no .
         /// </summary>
         public string ClientId { get; set; }
 
